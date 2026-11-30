@@ -82,6 +82,10 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.029
 BuildRequires:	ruby >= 1:2.5
 BuildRequires:	ruby-modules >= 1:2.5
+%if "%{ruby_version}" >= "3.0"
+# ruby-getoptlong or ruby-bundled-gems
+BuildRequires:	rubygem(getoptlong)
+%endif
 BuildRequires:	sqlite3-devel >= 3
 BuildRequires:	systemd-devel
 BuildRequires:	tar >= 1:1.22
