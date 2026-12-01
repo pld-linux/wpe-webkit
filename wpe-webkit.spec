@@ -20,7 +20,7 @@ Summary(pl.UTF-8):	Port osadzalnego komponentu WWW WebKit do WPE
 Name:		wpe-webkit
 # keep 2.44.x here for API 1.0; for 2.46+ with API 1.1 & 2.0 see wpe-webkit1.1.spec
 Version:	2.44.4
-Release:	6
+Release:	7
 License:	BSD-like
 Group:		X11/Libraries
 Source0:	https://wpewebkit.org/releases/wpewebkit-%{version}.tar.lz
@@ -82,6 +82,7 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.029
 BuildRequires:	ruby >= 1:2.5
 BuildRequires:	ruby-modules >= 1:2.5
+BuildRequires:	ruby-rubygems
 %if "%{ruby_version}" >= "3.0"
 # ruby-getoptlong or ruby-bundled-gems
 BuildRequires:	rubygem(getoptlong)
@@ -168,6 +169,8 @@ Dokumentacja API portu WebKitu do WPE.
 %patch -P4 -p1
 
 %build
+# PLD ruby has rubygems disabled and getoptlong for 3.x is provided by bundled gems package
+export RUBYOPT="-rrubygems"
 CXXFLAGS="%{rpmcxxflags} -DNDEBUG %{?with_lowmem:--param ggc-min-expand=20 --param ggc-min-heapsize=65536}"
 %cmake -B build-soup2 \
 	-DENABLE_GEOLOCATION=ON \
